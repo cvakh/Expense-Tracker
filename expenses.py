@@ -37,8 +37,12 @@ def load_expenses():
     expenses = []
     with open(FILENAME, newline="") as f:
         reader = csv.DictReader(f)
-        for row in reader:
-            row["amount"] = float(row["amount"])
+        for line_number, row in enumerate(reader, start=2):
+            try:
+                row["amount"] = float(row["amount"])
+            except (ValueError, KeyError, TypeError):
+                print(f"Skipping bad row on line {line_number}.")
+                continue
             expenses.append(row)
     return expenses
 
@@ -56,3 +60,11 @@ def total_by_category(expense):
         category = k['category']
         totals[category] = totals.get(category, 0) + k['amount']
     return totals
+
+def get_category_from_user():
+    while True:
+        category = input("Category: ").strip().lower()
+        if not category:
+            print("Category can't be empty.")
+            continue
+        return category
