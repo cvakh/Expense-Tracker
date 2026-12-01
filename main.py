@@ -1,4 +1,4 @@
-from expenses import add_expense, load_expenses, monthly_total, total_by_category, get_int
+from expenses import add_expense, load_expenses, monthly_total, total_by_category, get_int, get_category_from_user
 
 def get_amount_from_user():
     while True:
@@ -42,7 +42,7 @@ def main():
         choice = input("Choose an option: ").strip()
         if choice == "1":
             amount = get_amount_from_user()
-            category = input("Category: ").strip().lower()
+            category = get_category_from_user()
             description = input("Description: ").strip()
             add_expense(amount, category, description)
             print("Expense saved!")
@@ -67,4 +67,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nGoodbye!")
