@@ -54,12 +54,15 @@ def monthly_total(expenses, year, month):
             total += e["amount"]
     return total
 
-def total_by_category(expense):
+def totals_by_category(expense):
     totals = {}
     for k in expense:
         category = k['category']
         totals[category] = totals.get(category, 0) + k['amount']
     return totals
+
+def total_by_category(expense):
+    return totals_by_category(expense)
 
 def get_category_from_user():
     while True:
